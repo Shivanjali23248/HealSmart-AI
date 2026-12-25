@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Edit Doctor | HealSmart</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',filename='css/admin.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>HealSmart</h2>
+            <span>Admin Panel</span>
+        </div>
+
+        <div class="admin-profile">
+
+            <img src="{{ url_for('static',filename='images/admin.png') }}">
+
+            <h3>Welcome</h3>
+            <h2>Administrator</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="/admin-dashboard">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin-users">
+                    <i class="fa-solid fa-users"></i>
+                    Users
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/admin-doctors">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Doctors
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin-history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Health History
+                </a>
+            </li>
+
+            <li>
+                <a href="/reports">
+                    <i class="fa-solid fa-file-medical"></i>
+                    Reports
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <h1>Edit Doctor</h1>
+
+        <div class="card">
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Doctor Name</label>
+                        <input type="text" name="name"
+                        value="{{ doctor.name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Specialization</label>
+                        <input type="text" name="specialization"
+                        value="{{ doctor.specialization }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" name="city"
+                        value="{{ doctor.city }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hospital</label>
+                        <input type="text" name="hospital"
+                        value="{{ doctor.hospital }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Experience</label>
+                        <input type="number" name="experience"
+                        value="{{ doctor.experience }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fees</label>
+                        <input type="text" name="fees"
+                        value="{{ doctor.fees }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <input type="text" name="rating"
+                        value="{{ doctor.rating }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Timing</label>
+                        <input type="text" name="timing"
+                        value="{{ doctor.timing }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Doctor Image</label>
+                        <input type="text" name="image"
+                        value="{{ doctor.image }}">
+                    </div>
+
+                </div>
+
+                <div class="btn-area">
+
+                    <button class="save-btn" type="submit">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Changes
+
+                    </button>
+
+                    <a href="/admin-doctors" class="cancel-btn">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealSmart - Analysis Report</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#bda0ff;min-height:100vh;display:flex;justify-content:center;padding:16px}
+
+/* FULL WIDTH - NO SIDEBAR */
+.page-wrapper{width:100%;max-width:1100px;height:calc(100vh - 32px);display:flex}
+.report-card{width:100%;height:100%;overflow-y:auto;background:#efe7ff;border-radius:22px;padding:24px 28px;box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+
+/* BACK BUTTON + TITLE */
+.top-bar{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.back-btn{text-decoration:none;background:white;color:#6d28d9;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,0.08);transition:.25s;flex-shrink:0}
+.back-btn:hover{background:#6d28d9;color:white;transform:translateX(-2px)}
+.report-card h1{color:#4c1d95;font-size:30px;font-weight:800;margin:0}
+
+.result-box{background:white;border-radius:20px;padding:32px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,0.06);margin-bottom:18px}
+.result-box .icon-box{font-size:40px;color:#6d28d9;background:#efe7ff;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.result-box h2{font-size:18px;color:#222;font-weight:500;margin-bottom:16px;line-height:1.5}
+.result-box h2 b{color:#6d28d9}
+.result-box h3{font-size:15px;color:#333;margin-bottom:10px;font-weight:600}
+.symptom-list{list-style:none;padding:0;margin-bottom:16px}
+.symptom-list li{font-size:13.5px;color:#555;margin:5px 0}
+.result-box p{font-size:13.5px;color:#444;margin-top:10px}
+.result-box p b{color:#6d28d9}
+
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.option{background:white;border-radius:16px;padding:20px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between;min-height:130px}
+.option p{font-size:13px;color:#444;margin-bottom:14px;line-height:1.4}
+.btn{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:white;border:none;border-radius:25px;padding:11px 18px;font-size:13px;cursor:pointer;font-weight:600;transition:.25s;width:100%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(109,40,217,0.3)}
+
+@media(max-width:700px){.options{grid-template-columns:1fr}body{padding:10px}.report-card{padding:18px}.top-bar h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+<main class="report-card">
+
+<!-- BACK BUTTON + TITLE -->
+<div class="top-bar">
+<a href="/dashboard" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+<h1>Analysis Report</h1>
+</div>
+
+<div class="result-box">
+<div class="icon-box"><i class="fa-solid fa-notes-medical"></i></div>
+<h2>It seems like you may be experiencing symptoms of <b>{{ disease }}</b></h2>
+<h3>Selected Symptoms</h3>
+<ul class="symptom-list">
+{% for symptom in symptoms %}
+<li>{{ symptom.replace("_"," ").title() }}</li>
+{% endfor %}
+</ul>
+<p>Please consult a <b>{{ doctor }}</b>.</p>
+</div>
+
+<div class="options">
+<div class="option">
+<p>Would you like assistance in finding a doctor nearby?</p>
+<button class="btn" onclick="window.location.href='/consult-doctor?disease={{ disease }}'">Yes, please find me a doctor</button>
+</div>
+<div class="option">
+<p>Would you like any AI assistance regarding your symptoms?</p>
+<button class="btn" onclick="window.location.href='/consultation?disease={{ disease }}{% for symptom in symptoms %}&symptoms={{ symptom }}{% endfor %}'">Yes, get me AI assistance</button>
+</div>
+<div class="option">
+<p>Check your health risk level based on the predicted disease.</p>
+<button class="btn" onclick="window.location.href='/risk-meter?disease={{ disease }}'">View Health Risk Meter</button>
+</div>
+<div class="option">
+<p>Download your complete health report.</p>
+<button class="btn" onclick="window.location.href='/download-report?disease={{ disease }}{% for symptom in symptoms %}&symptoms={{ symptom }}{% endfor %}&doctor={{ doctor }}'"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button>
+</div>
+</div>
+
+</main>
+</div>
+</body>
+</html>

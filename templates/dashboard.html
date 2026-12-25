@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealSmart - Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+html,body{width:100%;height:100vh;overflow:hidden;background:#bda0ff;display:flex}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;height:100vh;background:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:1000}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 22px}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;padding:10px 14px 6px;letter-spacing:1px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+.nav-item{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:12.5px;font-weight:500}
+.nav-item i{width:20px;text-align:center}
+.nav-item:hover{background:#f2eaff;color:#6d28d9}
+.nav-item.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white!important;box-shadow:0 8px 18px rgba(109,40,217,0.2)}
+.sidebar-bottom{margin-top:auto;padding-top:15px;border-top:1px solid #f0e6ff}
+.logout{text-decoration:none;color:#dc4b65;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:13px;font-size:13px;font-weight:600}
+
+.page-wrapper{margin-left:236px;width:calc(100% - 236px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.main-content{width:100%;height:calc(100vh - 32px);background:#efe6ff;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;overflow:hidden}
+.header-section{display:flex;justify-content:space-between;align-items:center;background:white;border-radius:18px;padding:18px 24px;margin-bottom:12px;flex-shrink:0}
+.header-text h3{color:#7a3be8;font-size:13px}
+.header-text h1{color:#4c1d95;font-size:24px;line-height:1.2;font-weight:700;margin:4px 0 6px}
+.header-text p{color:#6b5b83;font-size:12px;max-width:520px}
+.header-img img{width:160px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1}
+
+/* CARD SIZE SAME - FONT MOTHA - CARD MADHE FIT */
+/* CARD HEIGHT ORIGINAL - 160px + FONT MOTHA */
+.feature-card{
+  background:white;
+  border-radius:16px;
+  padding:18px 20px;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 6px 14px rgba(0,0,0,0.05);
+  min-height:160px;
+  transition:.25s
+}
+.feature-card i{
+  width:42px;
+  height:42px;
+  border-radius:9px;
+  background:#6d28d9;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  margin-bottom:10px;
+}
+.feature-card h3{
+  font-size:16px;
+  color:#4c1d95;
+  margin-bottom:6px;
+  font-weight:700;
+  line-height:1.2
+}
+.feature-card p{
+  font-size:13px;
+  color:#5a5a6a;
+  line-height:1.4;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden
+}
+.health-tip{margin-top:12px;background:linear-gradient(135deg,#e9d5ff,#d8b4fe);border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;height:60px}
+.health-tip h2{font-size:14px;color:#4c1d95}
+.health-tip p{font-size:11.5px;color:#3d284d}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="logo-text"><h2>HealSmart</h2></div></div>
+<div class="nav-title">Patient Menu</div>
+<nav class="nav">
+<a href="/profile" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+<a href="/dashboard" class="nav-item active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="/symptom-analysis" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>Symptom Analysis</span></a>
+<a href="/mind-bot" class="nav-item"><i class="fa-solid fa-brain"></i><span>Mind-Bot</span></a>
+<a href="/consult-doctor" class="nav-item"><i class="fa-solid fa-user-doctor"></i><span>Consult Doctor</span></a>
+<a href="/history" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Health History</span></a>
+<a href="/diet" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>Diet Recommendation</span></a>
+<a href="/bmi" class="nav-item"><i class="fa-solid fa-weight-scale"></i><span>BMI Calculator</span></a>
+<a href="/firstaid" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>First Aid Guide</span></a>
+<a href="/emergency" class="nav-item"><i class="fa-solid fa-phone-volume"></i><span>Emergency Numbers</span></a>
+</nav>
+<div class="sidebar-bottom"><a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></div>
+</aside>
+
+<div class="page-wrapper">
+<main class="main-content">
+<div class="header-section">
+<div class="header-text">
+<h3>HealSmart:</h3>
+<h1>Discover Better Health<br>with HealSmart</h1>
+<p>HealSmart helps you understand your health, track your wellness, and find the right guidance when you need it.</p>
+</div>
+<div class="header-img">
+<img src="{{ url_for('static', filename='images/doctor.png') }}" alt="Doctor">
+</div>
+</div>
+
+<div class="dashboard-grid">
+<a href="/symptom-analysis" class="feature-card"><i class="fa-solid fa-kit-medical"></i><h3>Symptom Analysis</h3><p>Analyze your symptoms with AI and discover possible health conditions.</p></a>
+<a href="/mind-bot" class="feature-card"><i class="fa-solid fa-brain"></i><h3>Mind-Bot</h3><p>Talk, reflect, and find supportive guidance with your AI companion.</p></a>
+<a href="/consult-doctor" class="feature-card"><i class="fa-solid fa-user-doctor"></i><h3>Consult Doctor</h3><p>Connect with the right doctor and get personalized healthcare guidance.</p></a>
+<a href="/history" class="feature-card"><i class="fa-solid fa-clock-rotate-left"></i><h3>Health History</h3><p>Access your past health reports, records, and wellness history in one place.</p></a>
+<a href="/diet" class="feature-card"><i class="fa-solid fa-apple-whole"></i><h3>Diet Recommendation</h3><p>Smart nutrition guidance for a healthier you.</p></a>
+<a href="/bmi" class="feature-card"><i class="fa-solid fa-weight-scale"></i><h3>BMI Calculator</h3><p>Check your BMI and track your progress toward a healthier lifestyle.</p></a>
+</div>
+
+<div class="health-tip">
+<div>💡</div>
+<div>
+<h2>Health Tip of the Day</h2>
+<p>Drink 8 glasses of water every day and exercise for at least 30 minutes.</p>
+</div>
+</div>
+
+</main>
+</div>
+</body>
+</html>

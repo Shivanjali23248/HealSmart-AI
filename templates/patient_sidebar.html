@@ -1,0 +1,62 @@
+<aside class="sidebar patient-sidebar">
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="logo-text">
+            <h2>HealSmart</h2>
+        </div>
+    </div>
+
+    <div class="nav-title">Patient Menu</div>
+
+    <nav class="nav" aria-label="Patient navigation">
+        <a href="{{ url_for('profile') }}" class="nav-item{% if active_page == 'profile' %} active{% endif %}">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="{{ url_for('dashboard') }}" class="nav-item{% if active_page == 'dashboard' %} active{% endif %}">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="{{ url_for('symptom_analysis') }}" class="nav-item{% if active_page == 'symptom_analysis' %} active{% endif %}">
+            <i class="fa-solid fa-kit-medical"></i>
+            <span>Symptom Analysis</span>
+        </a>
+        <a href="{{ url_for('mind_bot') }}" class="nav-item{% if active_page == 'mind_bot' %} active{% endif %}">
+            <i class="fa-solid fa-brain"></i>
+            <span>Mind-Bot</span>
+        </a>
+        <a href="{{ url_for('consult_doctor') }}" class="nav-item{% if active_page == 'consult_doctor' %} active{% endif %}">
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>Consult Doctor</span>
+        </a>
+        <a href="{{ url_for('history') }}" class="nav-item{% if active_page == 'history' %} active{% endif %}">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Health History</span>
+        </a>
+        <a href="{{ url_for('diet') }}" class="nav-item{% if active_page == 'diet' %} active{% endif %}">
+            <i class="fa-solid fa-apple-whole"></i>
+            <span>Diet Recommendation</span>
+        </a>
+        <a href="{{ url_for('bmi') }}" class="nav-item{% if active_page == 'bmi' %} active{% endif %}">
+            <i class="fa-solid fa-weight-scale"></i>
+            <span>BMI Calculator</span>
+        </a>
+        <a href="{{ url_for('firstaid') }}" class="nav-item{% if active_page == 'firstaid' %} active{% endif %}">
+            <i class="fa-solid fa-kit-medical"></i>
+            <span>First Aid Guide</span>
+        </a>
+        <a href="{{ url_for('emergency') }}" class="nav-item{% if active_page == 'emergency' %} active{% endif %}">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>Emergency Numbers</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</aside>

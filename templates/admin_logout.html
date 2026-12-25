@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Logout | HealSmart</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    body{
+
+        background:linear-gradient(135deg,#996dff,#783fd5);
+        height:100vh;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+    }
+
+    .logout-card{
+
+        width:500px;
+        background:white;
+        border-radius:25px;
+        padding:45px;
+        text-align:center;
+        box-shadow:0 20px 40px rgba(0,0,0,.18);
+
+    }
+
+    .logout-card i{
+
+        font-size:70px;
+        color:#6d28d9;
+        margin-bottom:20px;
+
+    }
+
+    .logout-card h1{
+
+        color:#333;
+        margin-bottom:10px;
+
+    }
+
+    .logout-card p{
+
+        color:#666;
+        margin-bottom:35px;
+        line-height:1.6;
+
+    }
+
+    .buttons{
+
+        display:flex;
+        justify-content:center;
+        gap:20px;
+
+    }
+
+    .cancel-btn{
+
+        background:#e5e7eb;
+        color:#444;
+        text-decoration:none;
+
+        padding:14px 35px;
+
+        border-radius:12px;
+
+        font-weight:600;
+
+        transition:.3s;
+
+    }
+
+    .cancel-btn:hover{
+
+        background:#d1d5db;
+
+    }
+
+    .logout-btn{
+
+        background:#ef4444;
+        color:white;
+        text-decoration:none;
+
+        padding:14px 35px;
+
+        border-radius:12px;
+
+        font-weight:600;
+
+        transition:.3s;
+
+    }
+
+    .logout-btn:hover{
+
+        background:#dc2626;
+        transform:translateY(-2px);
+
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="logout-card">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    <h1>Logout</h1>
+
+    <p>
+
+        Are you sure you want to logout from the
+        <strong>HealSmart Admin Panel</strong>?
+
+    </p>
+
+    <div class="buttons">
+
+        <a href="/admin-dashboard" class="cancel-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Cancel
+
+        <a href="{{ url_for('confirm_admin_logout') }}" class="logout-btn">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</a>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

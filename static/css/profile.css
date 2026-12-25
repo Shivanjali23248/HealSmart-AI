@@ -1,0 +1,294 @@
+body{
+
+margin:0;
+background:#bda0ff;
+font-family:Poppins,sans-serif;
+
+}
+
+.container{
+
+display:flex;
+height:100vh;
+
+}
+.sidebar {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 220px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-right: 1px solid rgba(109, 40, 217, 0.08);
+
+    padding: 26px 18px;
+
+    z-index: 1000;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 5px 12px 25px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 8px 20px rgba(109, 40, 217, 0.22);
+}
+
+.logo-text h2 {
+    font-size: 20px;
+    color: #6d28d9;
+    line-height: 1.2;
+}
+
+.logo-text span {
+    font-size: 10px;
+    color: #8c849d;
+}
+
+
+/* =========================================================
+   NAVIGATION TITLE
+   ========================================================= */
+
+.nav-title {
+    font-size: 11px;
+
+    color: #a19aaa;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    padding: 0 14px;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.nav a {
+    text-decoration: none;
+
+    color: #6f687c;
+
+    padding: 10px 14px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.nav a i {
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
+.nav a:hover {
+    background: #f2eaff;
+
+    color: #6d28d9;
+
+    transform: translateX(2px);
+}
+
+.nav a.active {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    color: white;
+
+    box-shadow:
+        0 8px 18px rgba(109, 40, 217, 0.2);
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+   ========================================================= */
+
+.sidebar-bottom {
+    position: absolute;
+
+    left: 18px;
+    right: 18px;
+
+    bottom: 20px;
+}
+
+.logout {
+    text-decoration: none;
+
+    color: #dc4b65;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 14px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+.logout:hover {
+    background: #fff0f2;
+}
+
+
+.content{
+
+flex:1;
+padding:40px;
+
+}
+
+.profile-card{
+
+width:550px;
+margin:auto;
+
+background:white;
+
+border-radius:25px;
+
+padding:40px;
+
+text-align:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.profile-image{
+
+width:150px;
+
+height:150px;
+
+border-radius:50%;
+
+border:6px solid #7c3aed;
+
+object-fit:cover;
+
+margin-bottom:20px;
+
+}
+
+.profile-card h1{
+
+color:#6d28d9;
+
+margin:10px 0;
+
+}
+
+.email{
+
+color:#777;
+
+margin-bottom:30px;
+
+}
+
+.info{
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.box{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:18px;
+
+background:#f4ecff;
+
+border-radius:15px;
+
+font-size:18px;
+
+}
+
+.box i{
+
+font-size:22px;
+
+color:#7c3aed;
+
+}

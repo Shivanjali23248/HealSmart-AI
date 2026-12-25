@@ -1,0 +1,29 @@
+<aside class="sidebar">
+    <div class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>HealSmart</h2>
+        <span>Admin Panel</span>
+    </div>
+    <div class="admin-profile">
+        <img src="{{ url_for('static', filename='images/admin.png') }}">
+        <h3>Welcome</h3>
+        <h2>Administrator</h2>
+    </div>
+    <ul class="menu">
+        <li class="{% if request.path == '/admin-dashboard' %}active{% endif %}">
+            <a href="/admin-dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        </li>
+        <li class="{% if request.path == '/admin-users' %}active{% endif %}">
+            <a href="/admin-users"><i class="fa-solid fa-users"></i> Users</a>
+        </li>
+        <li class="{% if request.path == '/admin-doctors' %}active{% endif %}">
+            <a href="/admin-doctors"><i class="fa-solid fa-user-doctor"></i> Doctors</a>
+        </li>
+        <li class="{% if request.path == '/admin-history' %}active{% endif %}">
+            <a href="/admin-history"><i class="fa-solid fa-clock-rotate-left"></i> Health History</a>
+        </li>
+        <li>
+            <a href="/admin-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </li>
+    </ul>
+</aside>

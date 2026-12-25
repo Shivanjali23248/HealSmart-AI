@@ -1,0 +1,462 @@
+/* ===========================
+   HealSmart AI Login Page
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:linear-gradient(135deg,#f7f2ff,#efe6ff,#e8dbff);
+
+    position:relative;
+
+}
+
+
+/* Background */
+
+.background{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+.circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(5px);
+
+}
+
+.circle.one{
+
+    width:450px;
+
+    height:450px;
+
+    background:#dcc7ff;
+
+    left:-120px;
+
+    bottom:-150px;
+
+    opacity:.5;
+
+}
+
+.circle.two{
+
+    width:500px;
+
+    height:500px;
+
+    background:#eadcff;
+
+    right:-160px;
+
+    top:-180px;
+
+    opacity:.6;
+
+}
+
+/* Floating Icons */
+
+.heart1{
+    position:absolute;
+    left:120px;
+    top:380px;
+    font-size:120px;
+    color:#d9b8ff;
+    opacity:.55;
+    z-index:0;
+}
+
+.plus1{
+    position:absolute;
+    left:250px;
+    top:220px;
+    font-size:50px;
+    color:#d9b8ff;
+    opacity:.6;
+    z-index:0;
+}
+
+.shield1{
+    position:absolute;
+    right:140px;
+    top:380px;
+    font-size:110px;
+    color:#d9b8ff;
+    opacity:.45;
+    z-index:0;
+}
+
+
+/* Main */
+
+.main-container{
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:2;
+
+}
+
+/* Logo */
+
+.logo-area{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:15px;
+
+}
+
+.logo-box{
+    width:58px;
+    height:58px;
+    background:#fff;
+    border-radius:16px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 8px 20px rgba(123,77,255,.2);
+}
+
+.logo-box i{
+    font-size:30px;
+    color:#7d4cff;
+}
+.logo-area h1{
+    font-size:32px;
+    color:#4b2db7;
+}
+.logo-area p{
+    font-size:14px;
+    color:#666;
+}
+/* Card */
+
+.login-card{
+    width:420px;
+    background:#fff;
+    border-radius:22px;
+    padding:25px 30px;
+    box-shadow:0 15px 35px rgba(111,64,255,.12);
+    margin:20px auto;
+}
+.login-card h2{
+    font-size:28px;
+    text-align:center;
+    color:#3c227c;
+}
+.subtitle{
+    text-align:center;
+    margin-top:6px;
+    font-size:15px;
+}
+/* Divider */
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:20px 0;
+}
+
+.divider span{
+
+    flex:1;
+
+    height:1px;
+
+    background:#e4d8ff;
+
+}
+
+.divider i{
+
+    color:#9d69ff;
+
+    font-size:22px;
+
+}
+
+/* Inputs */
+
+.input-box{
+    height:48px;
+    border:2px solid #eadcff;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    padding:0 15px;
+    margin-bottom:15px;
+}
+
+.input-box i{
+
+    color:#8d58ff;
+
+    font-size:20px;
+
+}
+
+.input-box input{
+    flex:1;
+    margin-left:12px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+/* Options */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:8px 0 18px;
+    font-size:14px;
+}
+
+.options label{
+
+    color:#666;
+
+    font-size:15px;
+
+}
+
+.options a{
+
+    color:#8a4dff;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+}
+
+/* Login Button */
+
+.login-btn{
+    width:100%;
+    height:55px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#b16cff,#7b4dff);
+    color:white;
+    font-size:24px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(123,77,255,.3);
+}
+
+/* OR */
+
+.or{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:18px 0;
+}
+.or span{
+
+    flex:1;
+
+    height:1px;
+
+    background:#e6dbff;
+
+}
+
+.or p{
+
+    color:#999;
+
+}
+
+/* Register */
+
+.register-text{
+    text-align:center;
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.register-btn{
+    width:100%;
+    height:46px;
+    border:2px solid #8d5cff;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    color:#7d43ff;
+    font-size:18px;
+    font-weight:600;
+}
+.register-btn:hover{
+
+    background:#8a56ff;
+
+    color:white;
+
+}
+
+/* Footer */
+
+.footer{
+    margin-top:15px;
+    font-size:13px;
+    color:#777;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.logo-area{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.logo-area h1{
+
+font-size:40px;
+
+}
+
+.login-card{
+
+width:95%;
+
+padding:35px;
+
+}
+/* Register Page */
+
+body:has(title:contains("Register")){
+    overflow:auto;
+}
+
+.login-card{
+    margin-bottom:18px;
+}
+/* Small Registration Card */
+
+.register-card{
+    width:380px;
+    padding:20px 25px;
+}
+
+.register-card .input-box{
+    height:40px;
+    margin-bottom:12px;
+}
+
+.register-card .login-btn{
+    height:44px;
+}
+
+.register-card h2{
+    font-size:28px;
+}
+
+.register-card .subtitle{
+    font-size:15px;
+}
+/* ===========================
+   Forgot Password Page
+=========================== */
+
+.forgot-card{
+
+    width:400px;
+
+    padding:30px;
+
+}
+
+.forgot-card h2{
+
+    font-size:30px;
+
+    text-align:center;
+
+}
+
+.forgot-card .subtitle{
+
+    text-align:center;
+
+    font-size:15px;
+
+    margin:10px 0 20px;
+
+}
+
+.forgot-card .input-box{
+
+    height:48px;
+
+}
+
+.forgot-card .login-btn{
+
+    height:48px;
+
+    margin-top:10px;
+
+}
+
+}

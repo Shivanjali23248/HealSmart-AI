@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctors Management</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html,body{width:100%;height:100vh;overflow:hidden;background:#f4f6fb;display:flex}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;height:100vh;background:linear-gradient(180deg,#6d28d9,#8b5cf6);color:#fff;display:flex;flex-direction:column;padding:25px;z-index:1000;overflow-y:auto}
+.logo{text-align:center;margin-bottom:30px}.logo i{font-size:55px;margin-bottom:10px}.logo h2{font-size:28px}.logo span{font-size:14px;opacity:.9}
+.admin-profile{text-align:center;margin-bottom:35px}.admin-profile img{width:95px;height:95px;border-radius:50%;border:4px solid white;margin-bottom:10px;object-fit:cover}.admin-profile h3{font-weight:400}.admin-profile h2{font-size:22px}
+.menu{list-style:none;flex:1}.menu li{margin:12px 0}.menu li a{display:flex;align-items:center;gap:15px;text-decoration:none;color:white;padding:15px;border-radius:12px;transition:.3s;font-size:17px}.menu li a:hover{background:white;color:#6d28d9}.menu li.active a{background:white;color:#6d28d9}.menu i{width:22px}
+.page-wrapper{margin-left:296px;width:calc(100% - 296px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.main{width:100%;height:calc(100vh - 32px);background:white;border-radius:22px;padding:35px;display:flex;flex-direction:column;overflow-y:auto}
+.main h1{color:#7618fb;margin-bottom:25px;font-size:30px;font-weight:700}
+.card{background:white;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse}thead{background:#6d28d9;color:white}thead th{padding:15px;text-align:left}tbody td{padding:14px;border-bottom:1px solid #eee}tbody tr:hover{background:#f3ebff}
+.view{background:#3b82f6;color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;margin-right:6px;text-decoration:none;display:inline-flex}.delete{background:#ef4444;color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex}
+.view:hover{background:#2563eb}.delete:hover{background:#dc2626}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><i class="fa-solid fa-heart-pulse"></i><h2>HealSmart</h2><span>Admin Panel</span></div>
+<div class="admin-profile"><img src="{{ url_for('static', filename='images/admin.png') }}"><h3>Welcome</h3><h2>Administrator</h2></div>
+<ul class="menu">
+<li><a href="/admin-dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+<li><a href="/admin-users"><i class="fa-solid fa-users"></i> Users</a></li>
+<li class="active"><a href="/admin-doctors"><i class="fa-solid fa-user-doctor"></i> Doctors</a></li>
+<li><a href="/admin-history"><i class="fa-solid fa-clock-rotate-left"></i> Health History</a></li>
+<li><a href="/admin-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+</ul>
+</aside>
+
+<div class="page-wrapper">
+<div class="main">
+<h1>Doctors Management</h1>
+<div class="card">
+<div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+<h2>Registered Doctors</h2>
+</div>
+<table>
+<thead>
+<tr><th>Name</th><th>Specialization</th><th>City</th><th>Hospital</th><th>Fees</th><th>Action</th></tr>
+</thead>
+<tbody>
+{% for doctor in doctors %}
+<tr>
+<td>{{ doctor["name"] }}</td>
+<td>{{ doctor["specialization"] }}</td>
+<td>{{ doctor["city"] }}</td>
+<td>{{ doctor["hospital"] }}</td>
+<td>{{ doctor["fees"] }}</td>
+<td>
+<a href="/edit-doctor/{{ doctor.id }}" class="view"><i class="fa fa-pen"></i></a>
+<a href="{{ url_for('delete_doctor', doctor_id=doctor.id) }}" class="delete" onclick="return confirm('Delete this doctor?');"><i class="fa-solid fa-trash"></i></a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+</body>
+</html>

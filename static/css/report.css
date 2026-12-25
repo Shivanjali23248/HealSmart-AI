@@ -1,0 +1,65 @@
+.symptom-list{
+    margin-top:20px;
+    padding-left:20px;
+}
+
+.symptom-list li{
+    margin:8px 0;
+    color:#555;
+    font-size:17px;
+}
+.risk-preview-card{
+    background:#fff;
+    border-radius:22px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    height:100%;
+}
+
+.risk-icon{
+    font-size:60px;
+    color:#6d28d9;
+    margin-bottom:15px;
+}
+
+.risk-preview-card h2{
+    color:#6d28d9;
+    margin-bottom:10px;
+}
+
+.risk-preview-card p{
+    color:#555;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.risk-btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#6d28d9;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.risk-btn:hover{
+    background:#5b21b6;
+    transform:translateY(-3px);
+}
+.btn{
+    background:linear-gradient(90deg,#6d28d9,#8b5cf6);
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:15px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(109,40,217,.3);
+}

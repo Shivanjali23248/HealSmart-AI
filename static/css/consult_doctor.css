@@ -1,0 +1,765 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    background: linear-gradient(135deg, #bda0ff, #bda0ff);
+
+    min-height: 100vh;
+
+    padding: 0;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+
+    /*
+       260px sidebar + 25px gap
+    */
+    padding: 25px 25px 25px 285px;
+
+    display: block;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 260px;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-right: 1px solid rgba(109, 40, 217, 0.08);
+
+    padding: 26px 18px;
+
+    z-index: 1000;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 5px 12px 25px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 8px 20px rgba(109, 40, 217, 0.22);
+}
+
+.logo-text h2 {
+    font-size: 20px;
+
+    color: #6d28d9;
+
+    line-height: 1.2;
+}
+
+.logo-text span {
+    font-size: 10px;
+
+    color: #8c849d;
+}
+
+
+/* =========================================================
+   NAVIGATION TITLE
+========================================================= */
+
+.nav-title {
+    font-size: 11px;
+
+    color: #a19aaa;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    padding: 0 14px;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.nav {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.nav a {
+    text-decoration: none;
+
+    color: #6f687c;
+
+    padding: 10px 14px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.nav a i {
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 16px;
+}
+
+.nav a:hover {
+    background: #f2eaff;
+
+    color: #6d28d9;
+
+    transform: translateX(2px);
+}
+
+.nav a.active {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    color: white;
+
+    box-shadow:
+        0 8px 18px rgba(109, 40, 217, 0.2);
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+========================================================= */
+
+.sidebar-bottom {
+    position: absolute;
+
+    left: 18px;
+    right: 18px;
+
+    bottom: 20px;
+}
+
+.logout {
+    text-decoration: none;
+
+    color: #dc4b65;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 14px;
+
+    border-radius: 13px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+.logout:hover {
+    background: #fff0f2;
+}
+
+
+/* =========================================================
+   RIGHT CONTENT
+========================================================= */
+
+.content {
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: calc(100vh - 50px);
+
+    background: rgb(229, 217, 248);
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   COMMON CONTAINERS
+========================================================= */
+
+.analysis-box,
+.doctor-container {
+    width: 100%;
+
+    max-width: none;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   DOCTOR PAGE HEADER
+========================================================= */
+
+.doctor-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 22px;
+}
+
+.doctor-header h2 {
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    color: #7127d2;
+
+    margin: 0;
+
+    font-weight: 700;
+}
+
+.doctor-header p {
+    font-size: 15px;
+
+    color: #666;
+
+    margin-top: 6px;
+}
+
+.doctor-header-img {
+    width: 130px;
+
+    height: auto;
+}
+
+
+/* =========================================================
+   MAIN H1
+========================================================= */
+
+.content h1 {
+    color: #6d28d9;
+
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TOP INFORMATION CARDS
+========================================================= */
+
+.top-cards {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr)
+        220px;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   INFORMATION CARD
+========================================================= */
+
+.info-card {
+    background: white;
+
+    min-height: 100px;
+
+    padding: 18px 20px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.info-card i {
+    font-size: 30px;
+
+    color: #7c3aed;
+
+    flex-shrink: 0;
+}
+
+.info-card span {
+    color: rgb(101, 80, 126);
+
+    font-size: 15px;
+
+    display: block;
+
+    margin-bottom: 2px;
+}
+
+.info-card h2 {
+    color: #6d28d9;
+
+    font-size: 24px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CITY CARD
+========================================================= */
+
+.city-card {
+    background: white;
+
+    min-height: 100px;
+
+    padding: 15px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.city-card select {
+    width: 100%;
+
+    max-width: 180px;
+
+    padding: 10px 12px;
+
+    font-size: 14px;
+
+    border-radius: 9px;
+
+    border: 1px solid #aaa;
+
+    background: white;
+
+    outline: none;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+    margin: 20px 0 15px;
+
+    font-size: 27px;
+
+    line-height: 1.2;
+
+    color: #6d28d9;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   DOCTOR GRID
+========================================================= */
+
+.doctor-grid {
+    display: grid;
+
+    /*
+       3 cards across
+    */
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   DOCTOR CARD
+========================================================= */
+
+.doctor-card {
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 335px;
+
+    background: white;
+
+    padding: 17px 15px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.07);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(109, 40, 217, 0.14);
+}
+
+
+/* =========================================================
+   DOCTOR IMAGE
+========================================================= */
+
+.doctor-card img {
+    width: 90px;
+
+    height: 90px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   DOCTOR PHOTO
+========================================================= */
+
+.doctor-photo {
+    width: 90px;
+
+    height: 90px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid #7c3aed;
+
+    margin: 5px auto 10px;
+
+    display: block;
+}
+
+
+/* =========================================================
+   DOCTOR NAME
+========================================================= */
+
+.doctor-card h3 {
+    color: #6d28d9;
+
+    font-size: 20px;
+
+    line-height: 1.25;
+
+    margin-bottom: 5px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SPECIALITY
+========================================================= */
+
+.speciality {
+    font-weight: 600;
+
+    font-size: 13px;
+
+    color: #222;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   DOCTOR DETAILS
+========================================================= */
+
+.doctor-card p {
+    margin: 5px 0;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    color: #333;
+}
+
+
+/* =========================================================
+   BUTTON CONTAINER
+========================================================= */
+
+.btns {
+    margin-top: 13px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button {
+    background: #7c3aed;
+
+    color: white;
+
+    padding: 9px 22px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: #5b21b6;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   MAP
+========================================================= */
+
+.map {
+    margin-top: 20px;
+
+    width: 100%;
+
+    height: 300px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 20px rgba(58, 31, 95, 0.08);
+}
+
+
+/* =========================================================
+   RESPONSIVE - MEDIUM SCREEN
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .container {
+        padding-left: 280px;
+
+        padding-right: 18px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .top-cards {
+        grid-template-columns:
+            1fr
+            1fr
+            200px;
+
+        gap: 15px;
+    }
+
+    .doctor-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .doctor-card {
+        min-height: 330px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL SCREEN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .container {
+        padding-left: 235px;
+    }
+
+    .doctor-header h2 {
+        font-size: 30px;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .top-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREEN
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .content {
+        margin-top: 15px;
+
+        padding: 15px;
+    }
+
+    .doctor-header {
+        display: block;
+    }
+
+    .doctor-header h2 {
+        font-size: 27px;
+    }
+
+    .doctor-header-img {
+        display: none;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-cards {
+        grid-template-columns: 1fr;
+    }
+}

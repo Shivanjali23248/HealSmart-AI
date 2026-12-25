@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealSmart AI | Mind-Bot</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#bda0ff;height:100vh;overflow:hidden;display:flex}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;height:100vh;background:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:999}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 22px}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;padding:10px 14px 6px;letter-spacing:1px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+.nav-item{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:12.5px;font-weight:500}
+.nav-item i{width:20px;text-align:center}
+.nav-item:hover{background:#f2eaff;color:#6d28d9}
+.nav-item.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white!important;box-shadow:0 8px 18px rgba(109,40,217,0.2)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #f0e6ff;padding-top:15px}
+.logout{text-decoration:none;color:#dc4b65;display:flex;gap:12px;padding:11px 14px;font-size:13px;font-weight:600}
+
+/* 220px + 16px GAP = 236px */
+.page-wrapper{margin-left:236px;width:calc(100% - 236px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.content{width:100%;height:calc(100vh - 32px);display:flex;flex-direction:column}
+.chat-box{background:#F3EBFF;border-radius:22px;padding:22px;height:100%;display:flex;flex-direction:column}
+.chat-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.chat-header i{width:50px;height:50px;border-radius:50%;background:#7C3AED;color:white;display:flex;align-items:center;justify-content:center;font-size:22px}
+.chat-header h2{color:#7C3AED;margin:0;font-size:22px;font-weight:800}
+.chat-header p{margin:0;color:#666;font-size:12px}
+.chat-area{background:white;border-radius:18px;padding:18px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.bot-message{background:#EEE5FF;color:#444;padding:11px 14px;border-radius:16px 16px 16px 0;max-width:75%;align-self:flex-start;width:fit-content;font-size:14px}
+.user-message{background:#7C3AED;color:white;padding:11px 14px;border-radius:16px 16px 0 16px;max-width:75%;align-self:flex-end;width:fit-content;margin-left:auto;font-size:14px;box-shadow:0 2px 8px rgba(124,58,237,0.2)}
+.chat-input{display:flex;gap:10px;margin-top:14px}
+.chat-input input{flex:1;padding:12px 18px;border-radius:30px;border:2px solid #7c3aed;outline:none;font-size:14px}
+#micBtn,#sendBtn{width:44px;height:44px;border:none;border-radius:50%;background:#7c3aed;color:white;cursor:pointer;font-size:16px;flex-shrink:0}
+#micBtn:hover,#sendBtn:hover{background:#5b21b6}
+
+@media(max-width:700px){.page-wrapper{margin-left:0;width:100%;padding:10px}.sidebar{position:relative;width:100%;height:auto}body{flex-direction:column;overflow-y:auto}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="logo-text"><h2>HealSmart</h2></div></div>
+<div class="nav-title">Patient Menu</div>
+<nav class="nav">
+<a href="/profile" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+<a href="/dashboard" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="/symptom-analysis" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>Symptom Analysis</span></a>
+<a href="/mind-bot" class="nav-item active"><i class="fa-solid fa-brain"></i><span>Mind-Bot</span></a>
+<a href="/consult-doctor" class="nav-item"><i class="fa-solid fa-user-doctor"></i><span>Consult Doctor</span></a>
+<a href="/history" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Health History</span></a>
+<a href="/diet" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>Diet Recommendation</span></a>
+<a href="/bmi" class="nav-item"><i class="fa-solid fa-weight-scale"></i><span>BMI Calculator</span></a>
+<a href="/firstaid" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>First Aid Guide</span></a>
+<a href="/emergency" class="nav-item"><i class="fa-solid fa-phone-volume"></i><span>Emergency Numbers</span></a>
+</nav>
+<div class="sidebar-bottom"><a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></div>
+</aside>
+
+<div class="page-wrapper">
+<main class="content">
+<div class="chat-box">
+<div class="chat-header"><i class="fa-solid fa-brain"></i><div><h2>Mind-Bot</h2><p>Your Mental Wellness Assistant</p></div></div>
+<div class="chat-area" id="chatArea">
+<div class="bot-message">👋 Hello! I'm Mind-Bot. How are you feeling today?</div>
+</div>
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Type your message...">
+<button id="micBtn"><i class="fa-solid fa-microphone"></i></button>
+<button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+</div>
+</div>
+</main>
+</div>
+<script src="{{ url_for('static', filename='js/mindbot.js') }}"></script>
+</body>
+</html>

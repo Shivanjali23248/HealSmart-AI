@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet Recommendation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{margin:0;background:#bda0ff;display:flex;height:100vh;overflow:hidden}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;height:100vh;background:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:999}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 22px}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;padding:10px 14px 6px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1}
+.nav-item{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:12.5px;font-weight:500}
+.nav-item i{width:20px;text-align:center}
+.nav-item.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white!important}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #f0e6ff;padding-top:15px}
+.logout{text-decoration:none;color:#dc4b65;display:flex;gap:12px;padding:11px 14px;font-size:13px;font-weight:600}
+
+.page-wrapper{margin-left:236px;width:calc(100% - 236px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.content{width:100%;height:calc(100vh - 32px);background:#e5d9f8;border-radius:22px;padding:28px 28px;overflow-y:auto}
+.content h1{font-size:32px;color:#4c1d95;font-weight:800;margin-bottom:24px}
+
+/* MOTHA CARD - TUZA JUNYA SARKHA */
+.diet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.diet-card{
+  background:white;
+  border-radius:20px;
+  padding:28px 26px;
+  min-height:260px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:.25s;
+}
+.diet-card:hover{transform:translateY(-4px)}
+.diet-card h2{
+  color:#6d28d9;
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:18px;
+}
+.diet-card ul{list-style:none;padding:0}
+.diet-card li{
+  font-size:16px;
+  line-height:2.2;
+  color:#2d2d2d;
+  padding-left:10px;
+}
+.diet-card li::before{content:"• ";color:#8b5cf6;font-weight:bold;font-size:18px}
+.diet-card p{
+  font-size:16px;
+  line-height:1.6;
+  color:#333;
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="logo-text"><h2>HealSmart</h2></div></div>
+<div class="nav-title">Patient Menu</div>
+<nav class="nav">
+<a href="/profile" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+<a href="/dashboard" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="/symptom-analysis" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>Symptom Analysis</span></a>
+<a href="/mind-bot" class="nav-item"><i class="fa-solid fa-brain"></i><span>Mind-Bot</span></a>
+<a href="/consult-doctor" class="nav-item"><i class="fa-solid fa-user-doctor"></i><span>Consult Doctor</span></a>
+<a href="/history" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Health History</span></a>
+<a href="/diet" class="nav-item active"><i class="fa-solid fa-apple-whole"></i><span>Diet Recommendation</span></a>
+<a href="/bmi" class="nav-item"><i class="fa-solid fa-weight-scale"></i><span>BMI Calculator</span></a>
+<a href="/firstaid" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>First Aid Guide</span></a>
+<a href="/emergency" class="nav-item"><i class="fa-solid fa-phone-volume"></i><span>Emergency Numbers</span></a>
+</nav>
+<div class="sidebar-bottom"><a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></div>
+</aside>
+
+<div class="page-wrapper">
+<main class="content">
+<h1>🥗 Diet Recommendation</h1>
+<div class="diet-grid">
+<div class="diet-card"><h2>🍳 Breakfast</h2><ul><li>Boiled Eggs</li><li>Oats</li><li>Milk</li><li>Fresh Fruits</li></ul></div>
+<div class="diet-card"><h2>🍛 Lunch</h2><ul><li>Brown Rice</li><li>Dal</li><li>Green Vegetables</li><li>Salad</li></ul></div>
+<div class="diet-card"><h2>🌙 Dinner</h2><ul><li>Chapati</li><li>Vegetable Soup</li><li>Paneer</li></ul></div>
+<div class="diet-card"><h2>🍎 Fruits</h2><ul><li>Apple</li><li>Orange</li><li>Papaya</li><li>Banana</li></ul></div>
+<div class="diet-card"><h2>💧 Water Intake</h2><p>Drink 2–3 Liters of Water Daily. Stay hydrated for better health.</p></div>
+<div class="diet-card"><h2>🚫 Avoid</h2><ul><li>Junk Food</li><li>Cold Drinks</li><li>Excess Sugar</li><li>Oily Food</li></ul></div>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>First Aid Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#bda0ff;height:100vh;overflow:hidden;display:flex}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;height:100vh;background:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:999}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 22px}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;padding:10px 14px 6px;letter-spacing:1px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+.nav-item{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:12.5px;font-weight:500}
+.nav-item i{width:20px;text-align:center}
+.nav-item:hover{background:#f2eaff;color:#6d28d9}
+.nav-item.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white!important;box-shadow:0 8px 18px rgba(109,40,217,0.2)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #f0e6ff;padding-top:15px}
+.logout{text-decoration:none;color:#dc4b65;display:flex;gap:12px;padding:11px 14px;font-size:13px;font-weight:600}
+
+/* RIGHT BOX - 220px + 16px GAP */
+.container{display:flex;width:100%;height:100vh;padding:0}
+.page-wrapper{margin-left:236px;width:calc(100% - 236px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.content{width:100%;height:calc(100vh - 32px);background:#efe7ff;border-radius:22px;padding:28px 28px;overflow-y:auto}
+
+.content h1{color:#6d28d9;font-size:32px;text-align:center;font-weight:800;margin-bottom:8px}
+.subtitle{text-align:center;color:#666;margin-bottom:26px;font-size:14px}
+
+.aid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%}
+.aid-card{
+  background:white;border-radius:20px;height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:20px;cursor:pointer;transition:.3s;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+}
+.aid-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(109,40,217,.25)}
+.aid-card h3{color:#6d28d9;font-size:22px}
+.aid-card img{width:140px;height:140px;object-fit:contain}
+.aid-card p{font-size:14px;color:#453158;text-align:center;line-height:1.4}
+
+/* POPUP */
+.popup{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:white;padding:28px;border-radius:20px;z-index:2000;box-shadow:0 20px 60px rgba(0,0,0,0.3);width:90%;max-width:480px;text-align:center}
+.popup.active{display:block}
+.popup img{width:120px;margin:14px 0}
+.popup ul{text-align:left;margin:14px 0;padding-left:20px}
+.popup li{font-size:14px;line-height:1.8}
+.close-btn{margin-top:16px;padding:10px 24px;background:#6d28d9;color:white;border:none;border-radius:10px;cursor:pointer}
+
+@media(max-width:1100px){.aid-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.aid-grid{grid-template-columns:1fr}.page-wrapper{margin-left:0;width:100%;padding:10px}.sidebar{position:relative;width:100%;height:auto}body{flex-direction:column;overflow-y:auto}}
+</style>
+</head>
+<body>
+
+<div class="container">
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="logo-text"><h2>HealSmart</h2></div></div>
+<div class="nav-title">Patient Menu</div>
+<nav class="nav">
+<a href="/profile" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+<a href="/dashboard" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="/symptom-analysis" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>Symptom Analysis</span></a>
+<a href="/mind-bot" class="nav-item"><i class="fa-solid fa-brain"></i><span>Mind-Bot</span></a>
+<a href="/consult-doctor" class="nav-item"><i class="fa-solid fa-user-doctor"></i><span>Consult Doctor</span></a>
+<a href="/history" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Health History</span></a>
+<a href="/diet" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>Diet Recommendation</span></a>
+<a href="/bmi" class="nav-item"><i class="fa-solid fa-weight-scale"></i><span>BMI Calculator</span></a>
+<a href="/firstaid" class="nav-item active"><i class="fa-solid fa-kit-medical"></i><span>First Aid Guide</span></a>
+<a href="/emergency" class="nav-item"><i class="fa-solid fa-phone-volume"></i><span>Emergency Numbers</span></a>
+</nav>
+<div class="sidebar-bottom"><a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></div>
+</aside>
+
+<div class="page-wrapper">
+<main class="content">
+<h1><i class="fa-solid fa-kit-medical"></i> First Aid Guide</h1>
+<p class="subtitle">Click any emergency card to learn quick first aid steps below.</p>
+
+<div class="aid-grid">
+<div class="aid-card" onclick="openAid('Burns','{{ url_for('static', filename='images/burn.png') }}','<li>Cool the burn with running water for 20 minutes.</li><li>Cover using sterile dressing.</li><li>Visit hospital if severe.</li>')"><h3>Burns</h3><img src="{{ url_for('static', filename='images/burn.png') }}"><p>✔ Cool with running water immediately.</p></div>
+<div class="aid-card" onclick="openAid('Bleeding','{{ url_for('static', filename='images/bleeding.png') }}','<li>Apply direct pressure using a clean cloth.</li><li>Keep the injured area elevated.</li><li>Do not remove the cloth if soaked.</li><li>Seek medical help if bleeding continues.</li>')"><h3>Bleeding</h3><img src="{{ url_for('static', filename='images/bleeding.png') }}"><p>✔ Apply firm pressure to the wound.</p></div>
+<div class="aid-card" onclick="openAid('Fracture','{{ url_for('static', filename='images/fracture.png') }}','<li>Keep the injured area still.</li><li>Do not try to straighten the bone.</li><li>Apply a splint if trained.</li><li>Take the patient to the hospital immediately.</li>')"><h3>Fracture</h3><img src="{{ url_for('static', filename='images/fracture.png') }}"><p>✔ Immobilize the injured part.</p></div>
+<div class="aid-card" onclick="openAid('Snake Bite','{{ url_for('static', filename='images/snake.png') }}','<li>Keep the victim calm and still.</li><li>Do not cut or suck the wound.</li><li>Keep the bitten limb below heart level.</li><li>Go to the nearest hospital immediately.</li>')"><h3>Snake Bite</h3><img src="{{ url_for('static', filename='images/snake.png') }}"><p>✔ Keep the victim calm.</p></div>
+<div class="aid-card" onclick="openAid('Heart Attack','{{ url_for('static', filename='images/heart.png') }}','<li>Call emergency services immediately.</li><li>Help the person sit comfortably.</li><li>Loosen tight clothing.</li><li>Begin CPR if the person becomes unconscious and is not breathing.</li>')"><h3>Heart Attack</h3><img src="{{ url_for('static', filename='images/heart.png') }}"><p>✔ Call emergency services immediately.</p></div>
+<div class="aid-card" onclick="openAid('Dog Bite','{{ url_for('static', filename='images/dog.png') }}','<li>Wash the wound with soap and clean water for 10 minutes.</li><li>Apply an antiseptic.</li><li>Cover with a sterile bandage.</li><li>Visit a hospital immediately for a rabies vaccine.</li>')"><h3>Dog Bite</h3><img src="{{ url_for('static', filename='images/dog.png') }}"><p>✔ Wash the wound immediately.</p></div>
+<div class="aid-card" onclick="openAid('Poisoning','{{ url_for('static', filename='images/poison.png') }}','<li>Call emergency medical services immediately.</li><li>Do not force the person to vomit.</li><li>Keep the poison container if available.</li><li>Follow medical advice immediately.</li>')"><h3>Poisoning</h3><img src="{{ url_for('static', filename='images/poison.png') }}"><p>✔ Call emergency services immediately.</p></div>
+<div class="aid-card" onclick="openAid('Nosebleed','{{ url_for('static', filename='images/nosebleed.png') }}','<li>Sit upright and lean slightly forward.</li><li>Pinch the soft part of the nose for 10–15 minutes.</li><li>Do not tilt the head backward.</li><li>Seek medical care if bleeding continues.</li>')"><h3>Nosebleed</h3><img src="{{ url_for('static', filename='images/nosebleed.png') }}"><p>✔ Pinch the nose gently for 10 minutes.</p></div>
+<div class="aid-card" onclick="openAid('Shock','{{ url_for('static', filename='images/shock.png') }}','<li>Lay the person flat on their back.</li><li>Raise the legs if there is no injury.</li><li>Keep the person warm.</li><li>Call emergency medical services immediately.</li>')"><h3>Shock</h3><img src="{{ url_for('static', filename='images/shock.png') }}"><p>✔ Lay the person down and keep them warm.</p></div>
+</div>
+
+<div id="popup" class="popup">
+<h2 id="aidTitle"></h2>
+<img id="aidImage">
+<ul id="aidSteps"></ul>
+<button class="close-btn" onclick="closeAid()">Close</button>
+</div>
+
+</main>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/firstaid.js') }}"></script>
+<script src="{{ url_for('static', filename='js/language.js') }}"></script>
+<script>
+function openAid(title,img,steps){
+ document.getElementById('aidTitle').innerText=title;
+ document.getElementById('aidImage').src=img;
+ document.getElementById('aidSteps').innerHTML=steps;
+ document.getElementById('popup').classList.add('active');
+}
+function closeAid(){document.getElementById('popup').classList.remove('active');}
+</script>
+</body>
+</html>

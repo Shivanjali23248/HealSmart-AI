@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealSmart | Consult Doctor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#bda0ff;height:100vh;overflow:hidden;display:flex}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;height:100vh;background:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:999}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 22px}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;padding:10px 14px 6px;letter-spacing:1px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+.nav-item{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:12.5px;font-weight:500}
+.nav-item i{width:20px;text-align:center}
+.nav-item:hover{background:#f2eaff;color:#6d28d9}
+.nav-item.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white!important;box-shadow:0 8px 18px rgba(109,40,217,0.2)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #f0e6ff;padding-top:15px}
+.logout{text-decoration:none;color:#dc4b65;display:flex;gap:12px;padding:11px 14px;font-size:13px;font-weight:600}
+
+/* 220px + 16px GAP = 236px */
+.page-wrapper{margin-left:236px;width:calc(100% - 236px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.content{width:100%;height:calc(100vh - 32px);background:#e5d9f8;border-radius:22px;padding:22px 24px;overflow-y:auto}
+
+.doctor-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.doctor-header h2{font-size:28px;color:#7127d2;font-weight:800}
+.doctor-header p{font-size:13px;color:#666;margin-top:4px}
+.top-cards{display:grid;grid-template-columns:1fr 1.1fr 200px;gap:14px;margin-bottom:18px}
+.info-card{background:white;min-height:88px;padding:16px 18px;border-radius:16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 16px rgba(0,0,0,0.05)}
+.info-card i{font-size:26px;color:#7c3aed}
+.info-card span{color:#65507e;font-size:12px;display:block}
+.info-card h2{color:#6d28d9;font-size:18px;font-weight:700}
+.city-card{background:white;min-height:88px;padding:12px;border-radius:16px;display:flex;justify-content:center;align-items:center}
+.city-card select{width:100%;max-width:170px;padding:9px 10px;font-size:13px;border-radius:8px;border:1px solid #aaa;outline:none}
+
+.section-title{margin:16px 0 12px;font-size:22px;color:#6d28d9;font-weight:700}
+.doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.doctor-card{background:white;padding:16px 14px;border-radius:16px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,0.06);transition:.25s}
+.doctor-card:hover{transform:translateY(-4px)}
+.doctor-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #7c3aed;margin:4px auto 8px;display:block}
+.doctor-card h3{color:#6d28d9;font-size:16px;font-weight:700}
+.speciality{font-weight:600;font-size:12px;color:#222;margin:4px 0}
+.doctor-card p{margin:3px 0;font-size:12px;color:#333}
+.btns{margin-top:10px}
+button{background:#7c3aed;color:white;padding:8px 18px;border:none;border-radius:18px;cursor:pointer;font-size:12px}
+button:hover{background:#5b21b6}
+.map{margin-top:18px;width:100%;height:280px;border:none;border-radius:16px}
+
+@media(max-width:1100px){.doctor-grid{grid-template-columns:repeat(2,1fr)}.top-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.doctor-grid{grid-template-columns:1fr}.top-cards{grid-template-columns:1fr}.page-wrapper{margin-left:0;width:100%;padding:10px}.sidebar{position:relative;width:100%;height:auto}body{flex-direction:column;overflow-y:auto}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="logo-text"><h2>HealSmart</h2></div></div>
+<div class="nav-title">Patient Menu</div>
+<nav class="nav">
+<a href="/profile" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+<a href="/dashboard" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="/symptom-analysis" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>Symptom Analysis</span></a>
+<a href="/mind-bot" class="nav-item"><i class="fa-solid fa-brain"></i><span>Mind-Bot</span></a>
+<a href="/consult-doctor" class="nav-item active"><i class="fa-solid fa-user-doctor"></i><span>Consult Doctor</span></a>
+<a href="/history" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Health History</span></a>
+<a href="/diet" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>Diet Recommendation</span></a>
+<a href="/bmi" class="nav-item"><i class="fa-solid fa-weight-scale"></i><span>BMI Calculator</span></a>
+<a href="/firstaid" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>First Aid Guide</span></a>
+<a href="/emergency" class="nav-item"><i class="fa-solid fa-phone-volume"></i><span>Emergency Numbers</span></a>
+</nav>
+<div class="sidebar-bottom"><a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></div>
+</aside>
+
+<div class="page-wrapper">
+<main class="content">
+<div class="doctor-header">
+<div>
+<h2>Find a Doctor</h2>
+<p>Find the best specialist near you</p>
+</div>
+</div>
+
+<div class="top-cards">
+<div class="info-card"><i class="fa-solid fa-virus"></i><div><span>Disease Detected</span><h2>{{ disease }}</h2></div></div>
+<div class="info-card"><i class="fa-solid fa-user-doctor"></i><div><span>Recommended Specialist</span><h2>{{ specialist }}</h2></div></div>
+<div class="city-card">
+<form><select name="city" onchange="this.form.submit()"><option>Pune</option><option>Mumbai</option><option>Nagpur</option><option>Baramati</option><option>Kolhapur</option></select><input type="hidden" name="disease" value="{{ disease }}"></form>
+</div>
+</div>
+
+<h2 class="section-title">Recommended Doctors</h2>
+<div class="doctor-grid">
+{% for doctor in doctors %}
+<div class="doctor-card">
+<img class="doctor-photo" src="{{ url_for('static', filename='images/doctors/' ~ doctor.photo) }}" alt="{{ doctor.name }}">
+<h3>{{ doctor.name }}</h3>
+<p class="speciality">{{ doctor.speciality }}</p>
+<p>⭐ {{ doctor.rating }}</p>
+<p>📍 {{ doctor.city }}</p>
+<p>🏥 {{ doctor.hospital }}</p>
+<p>💰 {{ doctor.fees }}</p>
+<div class="btns"><a href="{{ doctor.map }}" target="_blank"><button>Open Map</button></a></div>
+</div>
+{% endfor %}
+</div>
+
+<h2 class="section-title">Nearby Hospitals</h2>
+<iframe src="https://www.google.com/maps?q={{city}}+{{specialist}}&output=embed" class="map"></iframe>
+</main>
+</div>
+</body>
+</html>

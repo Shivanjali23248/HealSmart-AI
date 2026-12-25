@@ -1,0 +1,73 @@
+body{
+
+background:#bda0ff;
+
+font-family:Poppins;
+
+min-height:100vh;
+
+}
+
+.page-layout{
+    min-height:100vh;
+}
+
+.risk-content{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    margin-left:260px;
+    padding:32px;
+}
+
+.card{
+
+background:rgb(250, 249, 251);
+
+padding:40px;
+
+width:600px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 10px 30px rgba(10, 2, 17, 0.15);
+
+}
+
+@media (max-width: 700px){
+    .risk-content{
+        margin-left:260px;
+        padding:20px;
+    }
+
+    .card{
+        width:100%;
+    }
+}
+
+.meter{
+
+height:35px;
+
+background:#ffffff;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin:25px 0;
+
+}
+
+.fill{
+
+height:100%;
+
+border-radius:30px;
+
+transition:.8s;
+
+}

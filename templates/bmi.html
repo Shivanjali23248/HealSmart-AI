@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BMI Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#bda0ff;height:100vh;overflow:hidden;display:flex}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;height:100vh;background:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:999}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 22px}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-size:21px}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;padding:10px 14px 6px;letter-spacing:1px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+.nav-item{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:12.5px;font-weight:500}
+.nav-item i{width:20px;text-align:center}
+.nav-item:hover{background:#f2eaff;color:#6d28d9}
+.nav-item.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9)!important;color:white!important;box-shadow:0 8px 18px rgba(109,40,217,0.2)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #f0e6ff;padding-top:15px}
+.logout{text-decoration:none;color:#dc4b65;display:flex;gap:12px;padding:11px 14px;font-size:13px;font-weight:600}
+
+/* RIGHT BOX - 220px + 16px GAP = 236px */
+.page-wrapper{margin-left:236px;width:calc(100% - 236px);height:100vh;padding:16px 16px 16px 0;display:flex}
+.content{width:100%;height:calc(100vh - 32px);border-radius:22px;background:#efe7ff;padding:28px 32px;overflow:hidden;display:flex;flex-direction:column}
+
+/* BMI LAYOUT - VAR DRAG FIX */
+.bmi-container{display:grid;grid-template-columns:480px 1fr;gap:40px;width:100%;height:100%;align-items:flex-start;padding-top:30px}
+.left-panel{padding-top:0;margin-top:-30px;transform:translateY(-25px)}
+.left-panel h1{color:#6d28d9;font-size:36px;margin-bottom:18px;font-weight:800}
+form{display:flex;flex-direction:column;gap:14px;width:100%;max-width:480px}
+input{padding:15px 18px;border:none;border-radius:14px;font-size:16px;width:100%;outline:none;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+button{padding:15px;background:linear-gradient(90deg,#6d28d9,#8b5cf6);color:white;border:none;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;width:100%;box-shadow:0 8px 18px rgba(109,40,217,0.2)}
+button:hover{opacity:.9}
+.result{margin-top:20px;background:white;border-radius:20px;padding:20px;text-align:center;width:100%;max-width:480px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.result h2{font-size:18px;color:#555}
+.result h1{font-size:48px;color:#6d28d9;margin:6px 0}
+.result h3{margin-top:6px;color:#333;font-size:18px}
+.scale{margin-top:16px;width:100%;height:18px;border-radius:30px;background:linear-gradient(to right,#42a5f5,#4caf50,#ffeb3b,#ff9800,#f44336)}
+.right-panel{display:flex;justify-content:center;align-items:flex-start;padding-top:10px}
+.bmi-image{width:380px;max-width:100%;height:auto}
+
+@media(max-width:1000px){.bmi-container{grid-template-columns:1fr;}.right-panel{display:none}.content{overflow-y:auto}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="logo-text"><h2>HealSmart</h2></div></div>
+<div class="nav-title">Patient Menu</div>
+<nav class="nav">
+<a href="/profile" class="nav-item"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+<a href="/dashboard" class="nav-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+<a href="/symptom-analysis" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>Symptom Analysis</span></a>
+<a href="/mind-bot" class="nav-item"><i class="fa-solid fa-brain"></i><span>Mind-Bot</span></a>
+<a href="/consult-doctor" class="nav-item"><i class="fa-solid fa-user-doctor"></i><span>Consult Doctor</span></a>
+<a href="/history" class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i><span>Health History</span></a>
+<a href="/diet" class="nav-item"><i class="fa-solid fa-apple-whole"></i><span>Diet Recommendation</span></a>
+<a href="/bmi" class="nav-item active"><i class="fa-solid fa-weight-scale"></i><span>BMI Calculator</span></a>
+<a href="/firstaid" class="nav-item"><i class="fa-solid fa-kit-medical"></i><span>First Aid Guide</span></a>
+<a href="/emergency" class="nav-item"><i class="fa-solid fa-phone-volume"></i><span>Emergency Numbers</span></a>
+</nav>
+<div class="sidebar-bottom"><a href="/logout" class="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></div>
+</aside>
+
+<div class="page-wrapper">
+<main class="content">
+<div class="bmi-container">
+<div class="left-panel">
+<h1><i class="fa-solid fa-weight-scale"></i> BMI Calculator</h1>
+<form method="POST">
+<input type="number" step="any" name="weight" placeholder="Weight (kg)" required>
+<input type="number" step="any" name="height" placeholder="Height (cm)" required>
+<button type="submit">Calculate BMI</button>
+</form>
+{% if bmi %}
+<div class="result">
+<h2>Your BMI</h2>
+<h1>{{ bmi }}</h1>
+<h3>{{ status }}</h3>
+<div class="scale"></div>
+</div>
+{% endif %}
+</div>
+<div class="right-panel">
+<img src="{{ url_for('static',filename='images/bmi1.png') }}" class="bmi-image" alt="BMI">
+</div>
+</div>
+</main>
+</div>
+<script src="{{ url_for('static', filename='js/language.js') }}"></script>
+</body>
+</html>

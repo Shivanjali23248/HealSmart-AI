@@ -1,0 +1,24 @@
+.sidebar {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 220px !important;
+    height: 100vh !important;
+    background: #FFFFFF !important;
+    border-right: 1px solid rgba(109, 40, 217, 0.08) !important;
+    padding: 26px 18px !important;
+    z-index: 1000 !important;
+}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 25px;}
+.logo-icon{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;color:white;font-size:21px;}
+.logo-text h2{font-size:20px;color:#6d28d9;margin:0;line-height:1.2;}
+.logo-text span{font-size:10px;color:#8c849d;}
+.nav-title{font-size:11px;color:#a19aaa;text-transform:uppercase;letter-spacing:1px;padding:0 14px;margin-bottom:8px;}
+.nav{display:flex;flex-direction:column;gap:3px;}
+.nav a{text-decoration:none;color:#6f687c;padding:10px 14px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:500;transition:.25s;}
+.nav a i{width:20px;text-align:center;font-size:16px;}
+.nav a:hover{background:#f2eaff;color:#6d28d9;transform:translateX(2px);}
+.nav a.active{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:white;box-shadow:0 8px 18px rgba(109,40,217,0.2);}
+.sidebar-bottom{position:absolute;left:18px;right:18px;bottom:20px;}
+.logout{text-decoration:none;color:#dc4b65;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:13px;font-size:13px;}

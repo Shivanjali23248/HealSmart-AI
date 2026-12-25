@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HealSmart AI - Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+   
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+
+    <i class="fa-regular fa-heart heart1"></i>
+    <i class="fa-solid fa-plus plus1"></i>
+    <i class="fa-solid fa-shield-heart shield1"></i>
+
+</div>
+<div class="main-container">
+
+    <div class="logo-area">
+
+        <div class="logo-box">
+    <i class="fa-solid fa-heart-pulse"></i>
+</div>
+
+        <div>
+
+            <h1>HealSmart AI</h1>
+
+            <p>Take Charge of Your Health, Mind & Body</p>
+
+        </div>
+
+    </div>
+
+    <div class="login-card register-card">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+
+            Join HealSmart AI today
+
+        </p>
+
+        <div class="divider">
+
+            <span></span>
+
+            <i class="fa-regular fa-heart"></i>
+
+            <span></span>
+
+        </div>
+        {% if error %}
+<p style="color:red; text-align:center; font-weight:bold;">
+    {{ error }}
+</p>
+{% endif %}
+
+        <form method="POST" action="/register">
+
+    <div class="input-box">
+        <i class="fa-regular fa-user"></i>
+        <input type="text"
+               name="fullname"
+               placeholder="Full Name"
+               required>
+    </div>
+
+    <div class="input-box">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
+    </div>
+
+    <div class="input-box">
+        <i class="fa-solid fa-phone"></i>
+        <input type="text"
+               name="phone"
+               placeholder="Mobile Number"
+               required>
+    </div>
+
+    <div class="input-box">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               required>
+    </div>
+
+    <button type="submit" class="login-btn">
+        Create Account
+    </button>
+
+</form>
+
+<div class="or">
+    <span></span>
+    <p>or</p>
+    <span></span>
+</div>
+
+<p class="register-text">
+    Already have an account?
+</p>
+
+<a href="/" class="register-btn">
+    Login
+</a>
+        
+
+</div>
+<script src="{{ url_for('static', filename='js/language.js') }}"></script>
+</body>
+
+</html>

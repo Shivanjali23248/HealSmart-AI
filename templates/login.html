@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealSmart AI - Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* Hide browser's default password eye */
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+            display: none !important;
+        }
+
+        /* Keep icons positioned inside their input boxes */
+        .input-box {
+            position: relative;
+        }
+
+        /* Password eye button */
+        .input-box #toggleEye {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6d28d9;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 5;
+        }
+
+        /* Space for the eye icon */
+        #password {
+            padding-right: 45px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <i class="fa-regular fa-heart heart1"></i>
+    <i class="fa-solid fa-plus plus1"></i>
+    <i class="fa-solid fa-shield-heart shield1"></i>
+</div>
+
+<div class="main-container">
+
+    <div class="logo-area">
+        <div class="logo-box">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+
+        <div>
+            <h1>HealSmart AI</h1>
+            <p>Take Charge of Your Health, Mind & Body</p>
+        </div>
+    </div>
+
+    <div class="login-card">
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to continue to your account</p>
+
+        <div class="divider">
+            <span></span>
+            <i class="fa-regular fa-heart"></i>
+            <span></span>
+        </div>
+
+        <form method="POST">
+
+            {% if error %}
+            <p style="color:red; text-align:center; margin-bottom:15px;">
+                {{ error }}
+            </p>
+            {% endif %}
+
+            <div class="input-box">
+                <i class="fa-regular fa-user"></i>
+                <input type="email" name="email"
+                       placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+
+                <input type="password" name="password"
+                       id="password" placeholder="Password" required>
+
+                <i class="fa-solid fa-eye"
+                   id="toggleEye"
+                   onclick="togglePassword()"></i>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox"> Remember Me
+                </label>
+
+                <a href="/forgot-password">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+        </form>
+
+        <div class="or">
+            <span></span>
+            <p>or</p>
+            <span></span>
+        </div>
+
+        <p class="register-text">Don't have an account?</p>
+
+        <a href="/register" class="register-btn">Register Now</a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 HealSmart AI. All rights reserved.
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+
+    const pwd = document.getElementById('password');
+    const eye = document.getElementById('toggleEye');
+
+    if (pwd.type === 'password') {
+
+        pwd.type = 'text';
+
+        eye.classList.remove('fa-eye');
+        eye.classList.add('fa-eye-slash');
+
+    } else {
+
+        pwd.type = 'password';
+
+        eye.classList.remove('fa-eye-slash');
+        eye.classList.add('fa-eye');
+    }
+}
+</script>
+
+</body>
+</html>
